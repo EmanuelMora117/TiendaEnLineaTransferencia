@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi Carrito</ion-title>
+     <ion-buttons slot="end">
+       <ion-button fill="outline" color="light" (click)="backHome()">
+        <ion-icon name="arrow-back"></ion-icon>
+         Regresar
+      </ion-button>
+     </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="cart-page ion-padding">
+  @if(this.cartProducts.length === 0 ){
+    <div class="empty-cart">
+      @if(message == ''){
+        <ion-icon name="cart-outline"></ion-icon>
+        <p>Aún no tienes productos agregados al carrito</p>
+      }@else {
+        <p>{{message}} <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon></p>
+      }
+    </div>
+  }@else {
+    <ion-list>
+    @for(product of this.cartProducts; track product.id){
+      
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <ion-img [src]="product.imgProduct"></ion-img>
+          </ion-thumbnail>
+  
+          <ion-label>
+            <h2 class="product-title">{{ product.titleProduct }}</h2>
+            <p class="product-price">Por unidad: {{ product.priceProduct| currency:'USD' }}</p>
+            <p class="product-price">Total por cantidad: {{ product.totaltopay| currency:'USD' }}</p>
+          </ion-label>
+  
+          <div class="quantity-controls">
+            <ion-button fill="clear" size="small" (click)="editProduct(product.id, false)">
+              <ion-icon name="remove-circle-outline"></ion-icon>
+            </ion-button>
+            <span class="qty">{{ product.amount }}</span>
+            <ion-button fill="clear" size="small" (click)="editProduct(product.id, true)">
+              <ion-icon name="add-circle-outline"></ion-icon>
+            </ion-button>
+          </div>
+            <ion-button fill="clear" color="danger" slot="end" (click)="removeProduct(product.id)">
+              <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+    }
+  </ion-list>
+
+  }
+  <div class="cart-summary">
+    <p class="total-label">Total:</p>
+    <p class="total-price"> {{ total | currency:'USD' }}</p>
+  </div>
+
+  <ion-button expand="block" color="success" size="large" class="pay-btn" (click)="pay()">
+    Proceder al Pago
+  </ion-button>
+</ion-content>

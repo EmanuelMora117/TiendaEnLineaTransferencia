@@ -1,0 +1,29 @@
+<ion-content class="login-page ion-padding">
+  <div class="login-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="title">Bienvenido a StoreFast</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item class="input-item">
+          <ion-label position="floating">Usuario</ion-label>
+          <ion-input class="inpt" [(ngModel)]="username"></ion-input>
+        </ion-item>
+
+        <ion-item class="input-item">
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input class="inpt" type="password" [(ngModel)]="password"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" shape="round" (click)="login()" class="login-btn">
+          Iniciar sesión
+        </ion-button>
+        <ion-button expand="block" shape="round" (click)="backHome()" class="login-btn">
+          Regresar
+        </ion-button>
+        <p class="message">{{ message }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

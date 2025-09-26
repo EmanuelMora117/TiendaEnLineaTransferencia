@@ -1,0 +1,5 @@
+package com.TiendaEnLinea.TiendaEnLineaBack_end.config;
+
+public class SecurityConfig {
+
+}

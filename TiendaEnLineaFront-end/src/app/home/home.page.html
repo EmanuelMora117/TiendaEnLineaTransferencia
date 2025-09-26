@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title class="title">StoreFast</ion-title>
+        <ion-buttons slot="end">
+        @if(!authenticatedUser){
+          <ion-button color="light" (click)="login()">
+            <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+            Iniciar sesión
+          </ion-button>
+        }@else {
+          <ion-label>Hola Admin</ion-label>
+        }
+      <ion-button color="light" (click)="goCart()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Carrito
+      </ion-button>
+      @if(authenticatedUser){
+        <ion-button fill="outline" color="light" (click)="logout()">
+         Cerrar sesión
+       </ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-page ion-padding">
+  <ion-grid>
+    <ion-row>
+      @for (product of products; track $index) {
+      <ion-col size="12" size-sm="6" size-md="4" size-lg="3">
+        <ion-card class="product-card">
+          <ion-img [src]="product.imgProduct" class="product-img"></ion-img>
+          <ion-card-content>
+            <h2 class="product-title">{{ product.titleProduct }}</h2>
+            <p class="product-price">${{ product.priceProduct | currency:'USD' }}</p>
+              @if(!product.addCart){
+                <ion-button expand="block" color="success" size="small" (click)="addCart(product)">
+                  <ion-icon name="cart-outline" slot="start"></ion-icon>
+                  Agregar al carrito
+                </ion-button>
+              }@else {
+                <p>Producto agregado exitosamente</p>
+              }
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

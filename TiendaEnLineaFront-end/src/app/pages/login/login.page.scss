@@ -1,0 +1,66 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+
+  .login-container {
+    width: 100%;
+    max-width: 380px; // tamaño fijo para centrarlo en pantallas grandes
+    margin: auto;
+  }
+
+  ion-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 10px 0;
+  }
+
+  ion-card-header {
+    text-align: center;
+    margin-bottom: 10px;
+
+    .title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .input-item {
+    --border-radius: 12px;
+    --highlight-color-focused: var(--ion-color-primary);
+    margin-bottom: 10px;
+
+    ion-label {
+      font-weight: 500;
+      color: #555;
+    }
+
+    ion-input {
+      font-size: 0.95rem;
+      padding: 6px 0;
+    }
+  }
+
+  .login-btn {
+    margin-top: 12px;
+    --border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .message {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    color: var(--ion-color-danger);
+  }
+}

@@ -1,0 +1,71 @@
+.home-page {
+  ion-grid {
+    padding: 0;
+  }
+
+  .product-card {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    ion-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #cfcfcf;
+      margin: 6px 0;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #28a745;
+      margin-bottom: 12px;
+    }
+
+    ion-button {
+      border-radius: 12px;
+      font-weight: 500;
+    }
+  }
+}
+
+ion-toolbar {
+  .title {
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  ion-button {
+    --color: #fff;
+    font-weight: 500;
+  }
+
+  ion-icon {
+    margin-right: 4px;
+  }
+}
+
+ion-label {
+  font-weight: normal;
+  color: #292929;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "GaleriaFotosTransferencia",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
